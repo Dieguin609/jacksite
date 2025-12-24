@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Jack ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilização Geral */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            color: #f8f8f8;
+            /* Permite rolagem se o conteúdo for grande */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Evita barra lateral horizontal */
+        }
+
+        /* Corações Flutuantes no Fundo */
+        .heart-bg {
+            position: fixed; /* Fica fixo enquanto você rola o texto */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: rgba(255, 105, 180, 0.2);
+            width: 20px;
+            height: 20px;
+            transform: rotate(-45deg);
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: 10px; }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(-45deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Container Principal */
+        .container {
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid #ff69b4;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* Foto do Casal/Amigos */
+        .photo-area {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 20px; /* Estilo mais moderno que círculo */
+            border: 4px solid #ff69b4;
+            overflow: hidden;
+            transform: rotate(-3deg); /* Charme extra */
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .photo-area:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .photo-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        /* Botão de Música */
+        .music-btn {
+            background: transparent;
+            color: #ff69b4;
+            border: 2px solid #ff69b4;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .music-btn:hover {
+            background: #ff69b4;
+            color: #000;
+            box-shadow: 0 0 20px #ff69b4;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="photo-area">
+                <img src="jack.webp" alt="Nossa Foto">
+            </div>
+
+            <h1>Para: Jack 💖</h1>
+            
+            <div class="text-content">
+                <p>Eu sei, eu sei... cheguei um "pouquinho" depois do tempo, mas amizade de verdade não tem fuso horário, né?</p>
+                <p><strong>Tauane</strong>, ou melhor, <span class="highlight">Jack</span>, fiz esse cantinho pra te lembrar o quanto você é <span class="highlight">especial</span>.</p>
+                <p>Nossa foto diz tudo: momentos memoráveis que eu não trocaria por nada. Que seu novo ciclo seja tão foda quanto você!</p>
+            </div>
+
+            <button class="music-btn" onclick="toggleMusic()">Te dedico esse som 🎵</button>
+            
+            <audio id="musica">
+                <source src="videoplayback.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <footer>Criado com carinho para uma pessoa incrível ✨</footer>
+
+    <script>
+        // Criar corações aleatórios
+        const container = document.getElementById('heartContainer');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            container.appendChild(heart);
+        }
+
+        // Função Música
+        function toggleMusic() {
+            const audio = document.getElementById('musica');
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+    </script>
+</body>
+</html>
